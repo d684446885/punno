@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Raleway:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit", sans-serif;
+  --font-dashboard: "Raleway", sans-serif;
+
+  /* Global Color Palette: Deep Space Background & Radioactive Green */
+  --color-background: hsl(230 40% 3%);
+  --color-foreground: hsl(86 90% 98%);
+  
+  --color-card: hsl(230 40% 6%);
+  --color-card-foreground: hsl(86 90% 98%);
+  
+  --color-popover: hsl(230 40% 6%);
+  --color-popover-foreground: hsl(86 90% 98%);
+  
+  --color-primary: #89F336; /* Radioactive Green */
+  --color-primary-foreground: hsl(230 40% 3%);
+  
+  --color-secondary: hsl(230 30% 12%);
+  --color-secondary-foreground: hsl(86 90% 98%);
+  
+  --color-muted: hsl(230 30% 12%);
+  --color-muted-foreground: hsl(86 20% 65%);
+  
+  --color-accent: color-mix(in srgb, #89F336, transparent 90%);
+  --color-accent-foreground: #89F336;
+  
+  --color-destructive: hsl(0 62.8% 30.6%);
+  --color-destructive-foreground: hsl(86 90% 98%);
+  
+  --color-border: hsl(230 30% 15%);
+  --color-input: hsl(230 30% 15%);
+  --color-ring: #89F336;
+
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+    /* Neon Glow Background - Green */
+    background-image: 
+      radial-gradient(circle at 50% -20%, color-mix(in srgb, #89F336, transparent 92%), transparent 40%),
+      radial-gradient(circle at 0% 100%, color-mix(in srgb, #89F336, transparent 95%), transparent 30%);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight font-bold;
+  }
+}
+
+.neon-border {
+  @apply border-[#89F336]/30 shadow-[0_0_15px_rgba(137,243,54,0.1)];
+}
+
+.neon-text {
+  @apply text-[#89F336] shadow-[0_0_10px_rgba(137,243,54,0.4)];
+}
+
+.glass {
+  @apply bg-card/40 backdrop-blur-md border border-white/5;
+}
